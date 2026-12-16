@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="judoalg/judoalg.vcxproj" Id="dbef0957-837c-464f-a6a6-2f2c75a170c0" />
+</Solution>
