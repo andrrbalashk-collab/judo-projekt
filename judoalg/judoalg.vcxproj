@@ -153,6 +153,7 @@
     <ClInclude Include="Athlete.h" />
     <ClInclude Include="Coach.h" />
     <ClInclude Include="Competition.h" />
+    <ClInclude Include="Graph.h" />
     <ClInclude Include="JudoGym.h" />
     <ClInclude Include="JudoRules.h" />
     <ClInclude Include="Opponent.h" />

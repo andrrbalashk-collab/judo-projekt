@@ -44,6 +44,9 @@
     <ClInclude Include="Competition.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Graph.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="JudoGym.h">
       <Filter>Header Files</Filter>
     </ClInclude>

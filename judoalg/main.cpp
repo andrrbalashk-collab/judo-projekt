@@ -1,7 +1,10 @@
+#include <iostream>
+#include <string>
 #include <vector>
 #include "Athlete.h"
 #include "Coach.h"
 #include "Competition.h"
+#include "Graph.h"
 #include "JudoGym.h"
 #include "Opponent.h"
 #include "RandomGenerator.h"
@@ -38,13 +41,33 @@ int main() {
     gym.showAthletes();
     gym.showCoaches();
 
+    Graph roadMap;
+    roadMap.addRoad("Київ", "Житомир", 140);
+    roadMap.addRoad("Київ", "Біла Церква", 85);
+    roadMap.addRoad("Київ", "Черкаси", 190);
+    roadMap.addRoad("Житомир", "Вінниця", 125);
+    roadMap.addRoad("Житомир", "Хмельницький", 185);
+    roadMap.addRoad("Біла Церква", "Вінниця", 195);
+    roadMap.addRoad("Біла Церква", "Умань", 130);
+    roadMap.addRoad("Умань", "Вінниця", 160);
+    roadMap.addRoad("Черкаси", "Умань", 190);
+    roadMap.addRoad("Вінниця", "Хмельницький", 120);
+    roadMap.showInfo();
+
+    std::string clubCity = "Київ";
+    std::string competitionCity = "Вінниця";
+
+    std::cout << std::endl << "=== МАРШРУТ НА ЗМАГАННЯ ===" << std::endl;
+    std::cout << "Клуб їде з міста " << clubCity << " до міста " << competitionCity << "." << std::endl;
+    roadMap.showRoute(clubCity, competitionCity);
+
     Opponent opponent("Максим", 18, 63.5, "Синій");
     Referee referee("Олег", 12);
     Secondant secondant("Роман");
     Tatami tatami(10.0, 10.0, "Відмінний");
     RandomGenerator randomGenerator;
 
-    Competition competition("Чемпіонат України з дзюдо", "Вінниця",
+    Competition competition("Чемпіонат України з дзюдо", competitionCity,
                             opponent, referee, secondant, tatami, randomGenerator);
 
     for (Athlete& athlete : gym.athletes) {
