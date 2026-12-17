@@ -4,4 +4,5 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="judoalg/judoalg.vcxproj" Id="dbef0957-837c-464f-a6a6-2f2c75a170c0" />
+  <Project Path="judoalg.Tests/judoalg.Tests.vcxproj" Id="b1f9328c-ca5b-43aa-a771-e51ef0dc738a" />
 </Solution>
