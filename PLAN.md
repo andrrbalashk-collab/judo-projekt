@@ -84,7 +84,9 @@ public:
 4. У `main.cpp` створити `FileLogger` і передати його залу та змаганням через `setLogger(&logger)`.
 5. Підказка: поточний час дає `std::chrono::system_clock::now()`, відформатувати можна через `std::format` (C++20) або `localtime_s` + `std::put_time`.
 
-## Юніт-тести (Учасник 3)
+## Юніт-тести (Учасник 3, зроблено)
+
+Проєкт `judoalg.Tests` у рішенні: 34 тести в 9 класах (правила, татамі, спортсмен, суперник, зал, змагання, граф). Запуск: Test → Test Explorer → Run All.
 
 Налаштування в Visual Studio:
 1. Правою кнопкою на Solution → Add → New Project → **Native Unit Test Project**. Назва: `judoalg.Tests`.
