@@ -13,6 +13,7 @@
 #include "Secondant.h"
 #include "Tatami.h"
 #include "Training.h"
+#include "WebServer.h"
 
 #define NOMINMAX
 #include <windows.h>
@@ -82,6 +83,14 @@ int main() {
 
     competition.showInfo();
     competition.startFights();
+
+    std::cout << std::endl << "Запустити веб-сервер? (1 - так, 0 - ні): ";
+    int answer = 0;
+    std::cin >> answer;
+    if (answer == 1) {
+        WebServer server(8080, &logger);
+        server.run();
+    }
 
     logger.info("Програму завершено.");
     return 0;

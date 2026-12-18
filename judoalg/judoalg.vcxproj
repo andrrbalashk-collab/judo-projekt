@@ -146,6 +146,9 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="index.html" />
+  </ItemGroup>
+  <ItemGroup>
     <ClInclude Include="IFighter.h" />
     <ClInclude Include="ILogger.h" />
     <ClInclude Include="IPrintable.h" />
@@ -163,6 +166,7 @@
     <ClInclude Include="Secondant.h" />
     <ClInclude Include="Tatami.h" />
     <ClInclude Include="Training.h" />
+    <ClInclude Include="WebServer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

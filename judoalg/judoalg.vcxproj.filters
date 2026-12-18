@@ -23,6 +23,9 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
+    <None Include="index.html" />
+  </ItemGroup>
+  <ItemGroup>
     <ClInclude Include="IFighter.h">
       <Filter>Interfaces</Filter>
     </ClInclude>
@@ -72,6 +75,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Training.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="WebServer.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
