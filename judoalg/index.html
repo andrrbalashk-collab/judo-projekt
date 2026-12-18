@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>Поєдинок з дзюдо</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 420px; margin: 40px auto; }
+        input, select, button { font-size: 16px; padding: 6px; margin: 4px 0; width: 100%; }
+        #result { margin-top: 16px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Поєдинок з дзюдо</h1>
+
+    <label>Ім'я спортсмена</label>
+    <input id="name" value="Андрій">
+
+    <label>Пояс</label>
+    <select id="belt">
+        <option>Білий</option>
+        <option>Жовтий</option>
+        <option>Помаранчевий</option>
+        <option>Зелений</option>
+        <option>Синій</option>
+        <option selected>Коричневий</option>
+        <option>Чорний</option>
+    </select>
+
+    <button onclick="startFight()">Почати поєдинок</button>
+
+    <p id="result"></p>
+
+    <script>
+        // Надсилаємо запит на сервер і показуємо відповідь на сторінці
+        async function startFight() {
+            const name = document.getElementById("name").value;
+            const belt = document.getElementById("belt").value;
+            const result = document.getElementById("result");
+
+            const url = "/fight?name=" + encodeURIComponent(name) + "&belt=" + encodeURIComponent(belt);
+
+            result.textContent = "Поєдинок триває...";
+            try {
+                const response = await fetch(url);
+                result.textContent = await response.text();
+            } catch (error) {
+                result.textContent = "Сервер не відповідає. Чи запущена програма?";
+            }
+        }
+    </script>
+</body>
+</html>
