@@ -78,3 +78,6 @@ TestResults/
 
 # Лог програми
 judo_log.txt
+
+# Log file of the program
+judo_log.txt

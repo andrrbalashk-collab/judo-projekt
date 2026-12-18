@@ -156,6 +156,7 @@
     <ClInclude Include="Graph.h" />
     <ClInclude Include="JudoGym.h" />
     <ClInclude Include="JudoRules.h" />
+    <ClInclude Include="Logger.h" />
     <ClInclude Include="Opponent.h" />
     <ClInclude Include="RandomGenerator.h" />
     <ClInclude Include="Referee.h" />

@@ -6,6 +6,7 @@
 #include "Competition.h"
 #include "Graph.h"
 #include "JudoGym.h"
+#include "Logger.h"
 #include "Opponent.h"
 #include "RandomGenerator.h"
 #include "Referee.h"
@@ -21,7 +22,11 @@ int main() {
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
 
+    FileLogger logger("judo_log.txt");
+    logger.info("Програму запущено.");
+
     JudoGym gym("Спортивний Клуб Дзюдо", 10);
+    gym.setLogger(&logger);
 
     std::vector<Athlete> newAthletes = {
         Athlete("Андрій", 17, 60.0, "Коричневий"),
@@ -69,6 +74,7 @@ int main() {
 
     Competition competition("Чемпіонат України з дзюдо", competitionCity,
                             opponent, referee, secondant, tatami, randomGenerator);
+    competition.setLogger(&logger);
 
     for (Athlete& athlete : gym.athletes) {
         competition.addParticipant(athlete);
@@ -77,5 +83,6 @@ int main() {
     competition.showInfo();
     competition.startFights();
 
+    logger.info("Програму завершено.");
     return 0;
 }
