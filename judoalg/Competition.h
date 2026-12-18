@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "IFighter.h"
+#include "ILogger.h"
 #include "IPrintable.h"
 #include "IRandomGenerator.h"
 #include "JudoRules.h"
@@ -20,6 +21,7 @@ public:
     Referee referee;
     Secondant secondant;
     Tatami tatami;
+    ILogger* logger = nullptr;
 
     Competition(const std::string& name, const std::string& location, const Opponent& opponent,
                 const Referee& referee, const Secondant& secondant, const Tatami& tatami,
@@ -29,14 +31,20 @@ public:
           randomGenerator(randomGenerator) {
     }
 
+    void setLogger(ILogger* newLogger) {
+        logger = newLogger;
+    }
+
     void addParticipant(IFighter& fighter) {
         participants.push_back(&fighter);
         std::cout << fighter.getName() << " доданий до змагань." << std::endl;
+        if (logger) logger->info(fighter.getName() + " доданий до змагань \"" + name + "\".");
     }
 
     void startFights() {
         if (participants.empty()) {
             std::cout << "Немає учасників для бою!" << std::endl;
+            if (logger) logger->error("Немає учасників для бою!");
             return;
         }
 
@@ -53,6 +61,9 @@ public:
             std::cout << athlete->getName() << ": " << athlete->getScore() << " балів" << std::endl;
         }
         std::cout << opponent.getName() << " (суперник): " << opponent.getScore() << " балів" << std::endl;
+
+        if (logger) logger->info("Підсумок: наш клуб виграв " + std::to_string(wins) + " з "
+                                 + std::to_string(participants.size()) + " поєдинків.");
     }
 
     bool fight(IFighter& athlete) {
@@ -62,6 +73,7 @@ public:
 
         std::cout << std::endl << "Сутичка: " << athlete.getName() << " (" << athlete.getBelt() << " пояс) проти "
                   << opponent.getName() << " (" << opponent.getBelt() << " пояс)" << std::endl;
+        if (logger) logger->info("Початок поєдинку: " + athlete.getName() + " проти " + opponent.getName() + ".");
 
         int athletePoints = 0;
         int opponentPoints = 0;
@@ -74,6 +86,7 @@ public:
 
         if (athletePoints == opponentPoints) {
             std::cout << "Нічия в основний час. ЗОЛОТА ОЦІНКА!" << std::endl;
+            if (logger) logger->info("Нічия в основний час, золота оцінка.");
             while (athletePoints == opponentPoints) {
                 std::cout << "Золота оцінка: ";
                 doAttack(athlete, athletePoints, opponentPoints);
@@ -89,12 +102,10 @@ public:
         std::cout << std::endl << "=== ЗАВЕРШЕННЯ ПОЄДИНКУ ===" << std::endl;
 
         bool athleteWon = athletePoints > opponentPoints;
-        if (athleteWon) {
-            std::cout << "ПЕРЕМОЖЕЦЬ: " << athlete.getName() << "!" << std::endl;
-        }
-        else {
-            std::cout << "ПЕРЕМОЖЕЦЬ: " << opponent.getName() << "!" << std::endl;
-        }
+        std::string winnerName = athleteWon ? athlete.getName() : opponent.getName();
+        std::cout << "ПЕРЕМОЖЕЦЬ: " << winnerName << "!" << std::endl;
+        if (logger) logger->info("Переможець: " + winnerName + ", рахунок " + std::to_string(athletePoints)
+                                 + " : " + std::to_string(opponentPoints) + ".");
         return athleteWon;
     }
 
@@ -134,6 +145,7 @@ private:
         if (roll <= 8) {
             attackerPoints += WAZA_ARI_POINTS;
             std::cout << attackerName << " виконує кидок: ВАЗА-АРІ (+" << WAZA_ARI_POINTS << ")" << std::endl;
+            if (logger) logger->info(attackerName + ": ваза-арі (+" + std::to_string(WAZA_ARI_POINTS) + ").");
             if (attackerPoints >= 2 * WAZA_ARI_POINTS) {
                 std::cout << "Два ваза-арі дорівнюють іппону! Поєдинок закінчено достроково." << std::endl;
                 return true;
@@ -142,6 +154,7 @@ private:
         }
         attackerPoints += IPPON_POINTS;
         std::cout << attackerName << " виконує чистий кидок: ІППОН! (+" << IPPON_POINTS << ")" << std::endl;
+        if (logger) logger->info(attackerName + ": іппон (+" + std::to_string(IPPON_POINTS) + ").");
         return true;
     }
 

@@ -6,12 +6,14 @@
 #include "Competition.h"
 #include "Graph.h"
 #include "JudoGym.h"
+#include "Logger.h"
 #include "Opponent.h"
 #include "RandomGenerator.h"
 #include "Referee.h"
 #include "Secondant.h"
 #include "Tatami.h"
 #include "Training.h"
+#include "WebServer.h"
 
 #define NOMINMAX
 #include <windows.h>
@@ -21,7 +23,11 @@ int main() {
     SetConsoleCP(65001);
     SetConsoleOutputCP(65001);
 
+    FileLogger logger("judo_log.txt");
+    logger.info("Програму запущено.");
+
     JudoGym gym("Спортивний Клуб Дзюдо", 10);
+    gym.setLogger(&logger);
 
     std::vector<Athlete> newAthletes = {
         Athlete("Андрій", 17, 60.0, "Коричневий"),
@@ -69,6 +75,7 @@ int main() {
 
     Competition competition("Чемпіонат України з дзюдо", competitionCity,
                             opponent, referee, secondant, tatami, randomGenerator);
+    competition.setLogger(&logger);
 
     for (Athlete& athlete : gym.athletes) {
         competition.addParticipant(athlete);
@@ -77,5 +84,14 @@ int main() {
     competition.showInfo();
     competition.startFights();
 
+    std::cout << std::endl << "Запустити веб-сервер? (1 - так, 0 - ні): ";
+    int answer = 0;
+    std::cin >> answer;
+    if (answer == 1) {
+        WebServer server(8080, &logger);
+        server.run();
+    }
+
+    logger.info("Програму завершено.");
     return 0;
 }

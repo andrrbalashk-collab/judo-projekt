@@ -146,6 +146,9 @@
     <ClCompile Include="main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <CopyFileToFolders Include="index.html" />
+  </ItemGroup>
+  <ItemGroup>
     <ClInclude Include="IFighter.h" />
     <ClInclude Include="ILogger.h" />
     <ClInclude Include="IPrintable.h" />
@@ -156,12 +159,14 @@
     <ClInclude Include="Graph.h" />
     <ClInclude Include="JudoGym.h" />
     <ClInclude Include="JudoRules.h" />
+    <ClInclude Include="Logger.h" />
     <ClInclude Include="Opponent.h" />
     <ClInclude Include="RandomGenerator.h" />
     <ClInclude Include="Referee.h" />
     <ClInclude Include="Secondant.h" />
     <ClInclude Include="Tatami.h" />
     <ClInclude Include="Training.h" />
+    <ClInclude Include="WebServer.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

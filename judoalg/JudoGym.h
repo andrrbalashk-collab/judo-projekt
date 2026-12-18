@@ -4,6 +4,7 @@
 #include <vector>
 #include "Athlete.h"
 #include "Coach.h"
+#include "ILogger.h"
 #include "IPrintable.h"
 #include "Training.h"
 
@@ -13,25 +14,33 @@ public:
     int capacity;
     std::vector<Athlete> athletes;
     std::vector<Coach> coaches;
+    ILogger* logger = nullptr;
 
     JudoGym(const std::string& name, int capacity)
         : name(name), capacity(capacity) {
         athletes.reserve(capacity);
     }
 
+    void setLogger(ILogger* newLogger) {
+        logger = newLogger;
+    }
+
     void addAthlete(const Athlete& athlete) {
         if (getAthleteCount() < capacity) {
             athletes.push_back(athlete);
             std::cout << athlete.name << " доданий до залу." << std::endl;
+            if (logger) logger->info(athlete.name + " доданий до залу.");
         }
         else {
             std::cout << "Зал заповнений!" << std::endl;
+            if (logger) logger->warning("Зал заповнений, " + athlete.name + " не доданий.");
         }
     }
 
     void addCoach(const Coach& coach) {
         coaches.push_back(coach);
         std::cout << coach.name << " доданий як тренер." << std::endl;
+        if (logger) logger->info(coach.name + " доданий як тренер.");
     }
 
     void conductTraining(Training& training) {
@@ -41,6 +50,8 @@ public:
         }
         trainAllAthletes();
         training.finishTraining();
+        if (logger) logger->info("Проведено тренування \"" + training.type + "\", спортсменів: "
+                                 + std::to_string(getAthleteCount()) + ".");
     }
 
     void trainAllAthletes() {
