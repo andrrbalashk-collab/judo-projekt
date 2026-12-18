@@ -21,7 +21,6 @@ public:
         athletes.reserve(capacity);
     }
 
-    // Поки логер не задано (nullptr), зал нічого не записує
     void setLogger(ILogger* newLogger) {
         logger = newLogger;
     }

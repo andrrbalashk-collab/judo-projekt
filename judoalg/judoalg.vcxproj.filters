@@ -23,7 +23,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <None Include="index.html" />
+    <CopyFileToFolders Include="index.html" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IFighter.h">
