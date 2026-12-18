@@ -6,8 +6,6 @@
 #include <string>
 #include "ILogger.h"
 
-// Записує події у текстовий файл, кожну з датою, часом і рівнем:
-// 2026-12-16 19:30:05 [INFO] Андрій доданий до залу.
 class FileLogger : public ILogger {
 public:
     FileLogger(const std::string& fileName = "judo_log.txt")
@@ -34,7 +32,6 @@ private:
         std::tm localTime{};
         localtime_s(&localTime, &now);
 
-        // std::ios::app дописує в кінець файлу, а не стирає його
         std::ofstream file(fileName, std::ios::app);
         file << std::put_time(&localTime, "%Y-%m-%d %H:%M:%S")
              << " [" << level << "] " << message << std::endl;

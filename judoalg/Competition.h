@@ -31,7 +31,6 @@ public:
           randomGenerator(randomGenerator) {
     }
 
-    // Поки логер не задано (nullptr), змагання нічого не записують
     void setLogger(ILogger* newLogger) {
         logger = newLogger;
     }

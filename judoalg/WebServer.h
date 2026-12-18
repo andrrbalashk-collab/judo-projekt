@@ -1,5 +1,4 @@
 #pragma once
-// winsock2.h треба підключати раніше за windows.h
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
 #include <winsock2.h>
@@ -19,10 +18,6 @@
 #include "Secondant.h"
 #include "Tatami.h"
 
-// Простий веб-сервер на сокетах.
-// Браузер відкриває http://localhost:8080 і отримує сторінку index.html.
-// JavaScript на сторінці надсилає запит /fight?name=...&belt=...
-// Сервер проводить поєдинок і повертає результат текстом.
 class WebServer {
 public:
     WebServer(int port, ILogger* logger = nullptr)
@@ -37,7 +32,7 @@ public:
 
         sockaddr_in address{};
         address.sin_family = AF_INET;
-        address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);  // тільки з цього комп'ютера
+        address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
         address.sin_port = htons(static_cast<u_short>(port));
 
         if (bind(serverSocket, reinterpret_cast<sockaddr*>(&address), sizeof(address)) == SOCKET_ERROR) {
@@ -51,16 +46,16 @@ public:
 
         std::cout << std::endl << "=== ВЕБ-СЕРВЕР ===" << std::endl;
         std::cout << "Відкрийте в браузері: http://localhost:" << port << std::endl;
-        std::cout << "Щоб зупинити сервер, закрийте це вікно." << std::endl;
+        std::cout << "Щоб зупинити сервер, натисніть на сторінці «Зупинити сервер»." << std::endl;
         if (logger) logger->info("Веб-сервер запущено на порту " + std::to_string(port) + ".");
 
-        while (true) {
+        running = true;
+        while (running) {
             SOCKET clientSocket = accept(serverSocket, nullptr, nullptr);
             if (clientSocket == INVALID_SOCKET) {
                 continue;
             }
 
-            // Якщо браузер нічого не надіслав за 2 секунди, не чекаємо далі
             DWORD timeout = 2000;
             setsockopt(clientSocket, SOL_SOCKET, SO_RCVTIMEO,
                        reinterpret_cast<const char*>(&timeout), sizeof(timeout));
@@ -74,13 +69,18 @@ public:
             }
             closesocket(clientSocket);
         }
+
+        closesocket(serverSocket);
+        WSACleanup();
+        std::cout << "Веб-сервер зупинено." << std::endl;
+        if (logger) logger->info("Веб-сервер зупинено.");
     }
 
 private:
     int port;
     ILogger* logger;
+    bool running = false;
 
-    // Перший рядок запиту виглядає так: GET /fight?name=Андрій&belt=Білий HTTP/1.1
     std::string handleRequest(const std::string& request) {
         std::string method;
         std::string path;
@@ -91,8 +91,12 @@ private:
             return sendPage();
         }
         if (path.rfind("/fight?", 0) == 0) {
-            std::string query = path.substr(7);  // усе після "/fight?"
+            std::string query = path.substr(7);
             return makeResponse("200 OK", "text/plain; charset=utf-8", handleFight(query));
+        }
+        if (path == "/stop") {
+            running = false;
+            return makeResponse("200 OK", "text/plain; charset=utf-8", "Сервер зупинено.");
         }
         return makeResponse("404 Not Found", "text/plain; charset=utf-8", "Сторінку не знайдено");
     }
@@ -108,7 +112,6 @@ private:
         return makeResponse("200 OK", "text/html; charset=utf-8", content.str());
     }
 
-    // Тут наша логіка: проводимо поєдинок і повертаємо результат
     std::string handleFight(const std::string& query) {
         std::string name = getParameter(query, "name");
         std::string belt = getParameter(query, "belt");
@@ -132,7 +135,6 @@ private:
         return result;
     }
 
-    // Шукає значення параметра в рядку name=...&belt=...
     std::string getParameter(const std::string& query, const std::string& key) {
         size_t start = query.find(key + "=");
         if (start == std::string::npos) {
@@ -146,7 +148,6 @@ private:
         return urlDecode(query.substr(start, end - start));
     }
 
-    // Браузер кодує українські літери як %D0%90..., тут перетворюємо їх назад
     std::string urlDecode(const std::string& text) {
         std::string result;
         for (size_t i = 0; i < text.size(); i++) {

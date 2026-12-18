@@ -27,11 +27,11 @@
     </select>
 
     <button onclick="startFight()">Почати поєдинок</button>
+    <button onclick="stopServer()">Зупинити сервер</button>
 
     <p id="result"></p>
 
     <script>
-        // Надсилаємо запит на сервер і показуємо відповідь на сторінці
         async function startFight() {
             const name = document.getElementById("name").value;
             const belt = document.getElementById("belt").value;
@@ -42,6 +42,16 @@
             result.textContent = "Поєдинок триває...";
             try {
                 const response = await fetch(url);
+                result.textContent = await response.text();
+            } catch (error) {
+                result.textContent = "Сервер не відповідає. Чи запущена програма?";
+            }
+        }
+
+        async function stopServer() {
+            const result = document.getElementById("result");
+            try {
+                const response = await fetch("/stop");
                 result.textContent = await response.text();
             } catch (error) {
                 result.textContent = "Сервер не відповідає. Чи запущена програма?";
